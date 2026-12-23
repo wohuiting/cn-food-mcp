@@ -2,6 +2,10 @@
 
 MCP server for Chinese food nutrition data. Provides ~1725 foods with 25 nutrients per 100g.
 
+> **Upstream status (2026-12-23)**: The original repository (`ruffood/cn-food-mcp`) has been deleted
+> and the npm package `cn-food-mcp` was unpublished on 2026-11-26. This repo is a source backup
+> preserved from the iflow-mcp fork mirror (commit history from 2026-04-13). MIT licensed.
+
 ## Usage
 
 ### Claude Desktop
