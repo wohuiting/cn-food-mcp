@@ -1,52 +1,47 @@
 # cn-food-mcp
 
-MCP server for Chinese food nutrition data. Provides ~1725 foods with 25 nutrients per 100g.
+中国食物营养数据 MCP server：收录约 1725 种食物，每种提供 25 项营养素（每 100g）。
 
-> **Upstream status (2026-12-23)**: The original repository (`ruffood/cn-food-mcp`) has been deleted
-> and the npm package `cn-food-mcp` was unpublished on 2026-11-26. This repo is a source backup
-> preserved from the iflow-mcp fork mirror (commit history from 2026-04-13). MIT licensed.
+> **上游状态（2026-12-23）**：原仓库 `ruffood/cn-food-mcp` 已被作者删除，npm 包 `cn-food-mcp` 已于
+> 2026-11-26 撤包（unpublish）。本仓库是从 iflow-mcp 的 fork 镜像保全下来的源码备份
+> （提交历史始于 2026-04-13），MIT 许可证。
 
-## Usage
+## 安装
 
-### Claude Desktop
+npm 渠道已失效，**只能从源码构建**。依赖 Node.js 18+：
 
-Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
+```bash
+git clone https://github.com/wohuiting/cn-food-mcp.git
+cd cn-food-mcp
+npm install
+npm run build   # 产物输出到 dist/
+node dist/index.js
+```
+
+### Hermes / Claude Desktop / Cursor
+
+配置中将 `command` 指向构建产物即可（**不要**再写 `npx -y cn-food-mcp`，会 404）：
 
 ```json
 {
   "mcpServers": {
     "cn-food": {
-      "command": "npx",
-      "args": ["-y", "cn-food-mcp"]
+      "command": "node",
+      "args": ["/绝对路径/cn-food-mcp/dist/index.js"]
     }
   }
 }
 ```
 
-### Cursor
-
-Add to Cursor MCP settings:
-
-```json
-{
-  "mcpServers": {
-    "cn-food": {
-      "command": "npx",
-      "args": ["-y", "cn-food-mcp"]
-    }
-  }
-}
-```
-
-## Tools
+## 工具
 
 ### `list_nutrients`
 
-List all available nutrient fields with Chinese/English names and units.
+列出全部可查询的营养素字段，含中英文名称与单位。
 
-**Parameters:** none
+**参数：** 无
 
-**Example:** `{}`
+**示例：** `{}`
 
 ```json
 {
@@ -58,19 +53,19 @@ List all available nutrient fields with Chinese/English names and units.
     { "field": "fat", "name_cn": "脂肪", "name_en": "Fat", "unit": "g" },
     { "field": "vitamin_a", "name_cn": "维生素A", "name_en": "Vitamin A", "unit": "μg" },
     { "field": "calcium", "name_cn": "钙", "name_en": "Calcium", "unit": "mg" },
-    "... (25 nutrients total)"
+    "... 共 25 项"
   ]
 }
 ```
 
 ### `search_food`
 
-Search foods by name.
+按名称搜索食物。
 
-**Parameters:**
-- `query` (string) — Food name keyword
+**参数：**
+- `query` (string) — 食物名称关键词
 
-**Example:** `{ "query": "豆腐" }`
+**示例：** `{ "query": "豆腐" }`
 
 ```json
 {
@@ -98,12 +93,12 @@ Search foods by name.
 
 ### `get_nutrition`
 
-Get full nutrition data for a food by ID (from `search_food`).
+按 ID 获取某种食物的完整营养数据（ID 来自 `search_food`）。
 
-**Parameters:**
-- `food_id` (number) — Food ID
+**参数：**
+- `food_id` (number) — 食物 ID
 
-**Example:** `{ "food_id": 579 }`
+**示例：** `{ "food_id": 579 }`
 
 ```json
 {
@@ -140,12 +135,12 @@ Get full nutrition data for a food by ID (from `search_food`).
 
 ### `compare_foods`
 
-Compare nutrition of 2-5 foods side by side.
+对比 2–5 种食物的营养成分（并排展示，每 100g）。
 
-**Parameters:**
-- `food_ids` (number[]) — Array of 2-5 food IDs
+**参数：**
+- `food_ids` (number[]) — 2–5 个食物 ID 数组
 
-**Example:** `{ "food_ids": [579, 580, 586] }`
+**示例：** `{ "food_ids": [579, 580, 586] }`
 
 ```json
 {
@@ -160,16 +155,16 @@ Compare nutrition of 2-5 foods side by side.
 
 ### `filter_by_nutrient`
 
-Filter foods by nutrient range.
+按营养素数值范围筛选食物（如找高蛋白、低脂肪）。
 
-**Parameters:**
-- `nutrient` (string) — One of: `energy`, `protein`, `carbohydrate`, `fat`, `water`, `fiber`, `ash`, `vitamin_a`, `carotene`, `retinol_equivalent`, `vitamin_b1`, `vitamin_b2`, `niacin`, `vitamin_c`, `vitamin_e`, `potassium`, `sodium`, `calcium`, `magnesium`, `iron`, `manganese`, `zinc`, `copper`, `phosphorus`, `selenium`
-- `min` (number, optional) — Minimum value (inclusive)
-- `max` (number, optional) — Maximum value (inclusive)
-- `limit` (number, optional) — Max results, default 20
-- `sort` (`"asc"` | `"desc"`, optional) — Sort order, default `"desc"`
+**参数：**
+- `nutrient` (string) — 以下之一：`energy`、`protein`、`carbohydrate`、`fat`、`water`、`fiber`、`ash`、`vitamin_a`、`carotene`、`retinol_equivalent`、`vitamin_b1`、`vitamin_b2`、`niacin`、`vitamin_c`、`vitamin_e`、`potassium`、`sodium`、`calcium`、`magnesium`、`iron`、`manganese`、`zinc`、`copper`、`phosphorus`、`selenium`
+- `min` (number, 可选) — 最小值（含）
+- `max` (number, 可选) — 最大值（含）
+- `limit` (number, 可选) — 返回上限，默认 20
+- `sort` (`"asc"` | `"desc"`, 可选) — 排序方向，默认 `"desc"`
 
-**Example:** `{ "nutrient": "protein", "min": 30, "sort": "desc", "limit": 3 }`
+**示例：** `{ "nutrient": "protein", "min": 30, "sort": "desc", "limit": 3 }`
 
 ```json
 {
@@ -183,6 +178,6 @@ Filter foods by nutrient range.
 }
 ```
 
-## License
+## 许可证
 
 MIT
