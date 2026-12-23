@@ -4,7 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const csvPath = path.join(__dirname, "..", "data2026.csv");
+const csvPath = path.join(__dirname, "..", "data2027.csv");
 const outPath = path.join(__dirname, "..", "src", "data", "foods.json");
 
 const COLUMNS = [
@@ -34,6 +34,10 @@ const COLUMNS = [
   "copper",
   "phosphorus",
   "selenium",
+  "edible_part",
+  "cholesterol",
+  "iodine",
+  "source",
 ] as const;
 
 // Strip UTF-8 BOM if present
@@ -58,6 +62,8 @@ const foods = dataRows.map((row, i) => {
     if (key === "name") {
       // Clean up food name: remove trailing database codes like ",A01004"
       food[key] = raw.replace(/,\s*[A-Z]\d+.*$/, "").trim();
+    } else if (key === "source") {
+      food[key] = raw || null;
     } else {
       const num = parseFloat(raw);
       food[key] = isNaN(num) ? null : num;

@@ -25,3 +25,9 @@ npm-debug.log*
 
 # Package tarballs
 *.tgz
+
+# 抓取/合并中间产物
+upstream_raw.json
+upstream_clean.json
+merged_foods.json
+merge_meta.json

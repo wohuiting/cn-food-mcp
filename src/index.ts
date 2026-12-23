@@ -38,6 +38,10 @@ interface Food {
   copper: number | null;
   phosphorus: number | null;
   selenium: number | null;
+  edible_part: number | null;
+  cholesterol: number | null;
+  iodine: number | null;
+  source: string | null;
 }
 
 const NUTRIENT_KEYS = [
@@ -46,6 +50,7 @@ const NUTRIENT_KEYS = [
   "vitamin_b1", "vitamin_b2", "niacin", "vitamin_c", "vitamin_e",
   "potassium", "sodium", "calcium", "magnesium",
   "iron", "manganese", "zinc", "copper", "phosphorus", "selenium",
+  "edible_part", "cholesterol", "iodine",
 ] as const;
 
 type NutrientKey = typeof NUTRIENT_KEYS[number];
@@ -97,6 +102,9 @@ const NUTRIENT_UNITS: Record<NutrientKey, { name_cn: string; name_en: string; un
   copper:              { name_cn: "铜",         name_en: "Copper",              unit: "mg" },
   phosphorus:          { name_cn: "磷",         name_en: "Phosphorus",          unit: "mg" },
   selenium:            { name_cn: "硒",         name_en: "Selenium",            unit: "μg" },
+  edible_part:         { name_cn: "食部",       name_en: "Edible Part",         unit: "%" },
+  cholesterol:         { name_cn: "胆固醇",     name_en: "Cholesterol",         unit: "mg" },
+  iodine:              { name_cn: "碘",         name_en: "Iodine",              unit: "μg" },
 };
 
 // Tool 1: list_nutrients
